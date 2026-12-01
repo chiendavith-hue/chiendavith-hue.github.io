@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chien Davith | MSc &amp; PhD Student, Geotechnics</title>
   <meta name="description" content="Personal academic website of Chien Davith, MSc and PhD student at the Geo Innovation Research Laboratory, Chonnam National University. Research: geomaterial development and deep excavations.">
+  <meta name="theme-color" content="#0f2a43">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,13 +28,17 @@
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <img class="avatar" src="profile.jpg" alt="Portrait of Chien Davith" width="160" height="160">
-      <div>
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <img class="avatar" src="profile.jpg" alt="Portrait of Chien Davith" width="176" height="176">
+      <div class="hero-text">
         <h1>Chien Davith</h1>
         <p class="subtitle">MSc &amp; PhD Student | Researcher in Geotechnics</p>
         <p class="affiliation">Geo Innovation Research Laboratory<br>Chonnam National University, Republic of Korea</p>
+        <ul class="chips">
+          <li>Geomaterial development</li>
+          <li>Deep excavations</li>
+        </ul>
         <p class="actions">
           <a class="button" href="mailto:chiendavith@jnu.ac.kr">Email me</a>
           <a class="button ghost" href="https://www.linkedin.com/in/davith-chien-b491501b3">LinkedIn</a>
@@ -38,8 +46,10 @@
           <a class="button ghost" href="https://github.com/chiendavith-hue">GitHub</a>
         </p>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <main class="container">
     <section id="about">
       <h2>About</h2>
       <p>I earned a Bachelor of Science in Civil Engineering from Paragon International University, Cambodia, in 2024. Before joining the integrated Master's&ndash;Ph.D. program, I worked as a Geotechnical Junior Engineer, with experience in geotechnical data analysis, excavation monitoring and geotechnical modelling.</p>
@@ -114,12 +124,18 @@
     <section id="cv">
       <h2>CV</h2>
       <dl class="timeline">
-        <dt>Integrated MSc&ndash;PhD student</dt>
-        <dd>Geo Innovation Research Laboratory, Chonnam National University, Republic of Korea</dd>
-        <dt>Geotechnical Junior Engineer, 2024&ndash;2025</dt>
-        <dd>K-GEO Solutions, Phnom Penh, Cambodia<br>Geotechnical data analysis, excavation monitoring and geotechnical modelling</dd>
-        <dt>B.Sc. in Civil Engineering, 2024</dt>
-        <dd>Paragon International University, Cambodia</dd>
+        <div class="entry">
+          <dt>Integrated MSc&ndash;PhD student</dt>
+          <dd>Geo Innovation Research Laboratory, Chonnam National University, Republic of Korea</dd>
+        </div>
+        <div class="entry">
+          <dt>Geotechnical Junior Engineer, 2024&ndash;2025</dt>
+          <dd>K-GEO Solutions, Phnom Penh, Cambodia<br>Geotechnical data analysis, excavation monitoring and geotechnical modelling</dd>
+        </div>
+        <div class="entry">
+          <dt>B.Sc. in Civil Engineering, 2024</dt>
+          <dd>Paragon International University, Cambodia</dd>
+        </div>
       </dl>
       <p class="muted">A full CV is available on request by email.</p>
     </section>
@@ -133,13 +149,15 @@
         <li><span>ResearchGate</span><a href="https://www.researchgate.net/profile/Davith-Chien-2">researchgate.net/profile/Davith-Chien-2</a></li>
         <li><span>ORCID</span><a href="https://orcid.org/0009-0003-7224-4629">0009-0003-7224-4629</a></li>
         <li><span>GitHub</span><a href="https://github.com/chiendavith-hue">github.com/chiendavith-hue</a></li>
-        <li><span>Lab</span><a href="https://sites.google.com/view/girl2019/home">Geo Innovation Research Laboratory</a>, Chonnam National University</li>
+        <li><span>Lab</span><span class="val"><a href="https://sites.google.com/view/girl2019/home">Geo Innovation Research Laboratory</a>, Chonnam National University</span></li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year">2026</span> Chien Davith</p>
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Chien Davith &middot; Geo Innovation Research Laboratory, Chonnam National University</p>
+    </div>
   </footer>
 
   <script src="script.js"></script>
