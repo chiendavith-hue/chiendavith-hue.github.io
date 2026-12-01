@@ -16,6 +16,11 @@
 
 * { box-sizing: border-box; }
 
+#bg-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none;
+}
+
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 
 body {
@@ -176,7 +181,7 @@ section { padding: 60px 0 4px; }
 }
 
 @media print {
-  .site-header, .menu-toggle { display: none; }
+  .site-header, .menu-toggle, #bg-canvas { display: none; }
   .hero { background: none; color: var(--text); padding: 20px 0; }
   .hero h1, .subtitle, .affiliation { color: var(--text); }
 }
