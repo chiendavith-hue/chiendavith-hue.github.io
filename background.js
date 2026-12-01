@@ -10,9 +10,8 @@
   const PAD = 80;
   const GLOW_SCALE = 0.35;
   const PALETTES = [
-    ['34, 211, 238', '59, 130, 246', '139, 92, 246'],
-    ['59, 130, 246', '139, 92, 246', '34, 211, 238'],
-    ['14, 165, 233', '34, 211, 238', '99, 102, 241']
+    ['14, 116, 144', '14, 116, 144', '22, 57, 91'],
+    ['22, 57, 91', '14, 116, 144', '14, 116, 144']
   ];
 
   let W = 0;
@@ -63,9 +62,9 @@
         phase2: rand(0, Math.PI * 2),
         pal,
         glowWidth: rand(26, 60),
-        glowAlpha: rand(0.14, 0.26),
-        lineWidth: rand(0.9, 1.5),
-        lineAlpha: rand(0.35, 0.6),
+        glowAlpha: rand(0.07, 0.14),
+        lineWidth: rand(0.8, 1.3),
+        lineAlpha: rand(0.28, 0.45),
         pulse: i % 2 === 0,
         pulseSpeed: rand(0.04, 0.09),
         pulseOffset: rand(0, W)
@@ -119,7 +118,7 @@
           const x1 = Math.min(W + 10, head);
           const tg = lineCtx.createLinearGradient(head - tail, 0, head, 0);
           tg.addColorStop(0, `rgba(${c.pal[0]}, 0)`);
-          tg.addColorStop(1, `rgba(${c.pal[1]}, ${Math.min(c.lineAlpha + 0.3, 0.9)})`);
+          tg.addColorStop(1, `rgba(${c.pal[1]}, ${Math.min(c.lineAlpha + 0.2, 0.7)})`);
           tracePath(lineCtx, c, t, x0, x1, 4);
           lineCtx.strokeStyle = tg;
           lineCtx.lineWidth = c.lineWidth + 1.2;
@@ -128,8 +127,8 @@
           if (head < W) {
             const y = yAt(c, head, t);
             const halo = lineCtx.createRadialGradient(head, y, 0, head, y, 22);
-            halo.addColorStop(0, `rgba(${c.pal[0]}, 0.7)`);
-            halo.addColorStop(0.4, `rgba(${c.pal[1]}, 0.25)`);
+            halo.addColorStop(0, `rgba(${c.pal[0]}, 0.45)`);
+            halo.addColorStop(0.4, `rgba(${c.pal[1]}, 0.15)`);
             halo.addColorStop(1, `rgba(${c.pal[1]}, 0)`);
             lineCtx.fillStyle = halo;
             lineCtx.beginPath();
