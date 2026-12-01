@@ -52,8 +52,15 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-main { padding-bottom: 24px; }
+main { padding-bottom: 24px; min-height: 60vh; }
 section { padding: 60px 0 4px; }
+
+.js main > section { display: none; }
+.js main > section.active { display: block; animation: panel-in 0.4s ease; }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* Header */
 .site-header {
@@ -186,10 +193,12 @@ section { padding: 60px 0 4px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cards li, .button { transition: none; }
+  .js main > section.active { animation: none; }
 }
 
 @media print {
   .site-header, .menu-toggle, #bg-canvas, #bg-glow { display: none; }
+  .js main > section { display: block; }
   .hero { background: none; color: var(--text); padding: 20px 0; }
   .hero h1, .subtitle, .affiliation { color: var(--text); }
 }
