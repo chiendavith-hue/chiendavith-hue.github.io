@@ -71,6 +71,9 @@ section { padding: 56px 0 8px; }
 .cards li { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; }
 .cards p { margin: 0; font-size: 0.95rem; color: var(--muted); }
 
+.card-links { margin-top: 10px !important; display: flex; gap: 14px; flex-wrap: wrap; }
+.card-links a { font-weight: 600; font-size: 0.9rem; }
+
 .pubs { padding-left: 1.2em; margin: 0 0 1em; }
 .pubs li { padding-left: 0.4em; margin-bottom: 1em; }
 .pubs p { margin: 0 0 0.2em; }
