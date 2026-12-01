@@ -19,11 +19,13 @@ toggle.addEventListener('click', () => {
 
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
+  const showAll = id === 'all';
   const active = panels.find((p) => p.id === id) || panels[0];
+  const currentId = showAll ? 'all' : active.id;
 
-  panels.forEach((p) => p.classList.toggle('active', p === active));
+  panels.forEach((p) => p.classList.toggle('active', showAll || p === active));
   navAnchors.forEach((a) => {
-    const on = a.getAttribute('href') === '#' + active.id;
+    const on = a.getAttribute('href') === '#' + currentId;
     a.classList.toggle('active', on);
     if (on) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -59,6 +61,6 @@ window.addEventListener('popstate', () => {
 });
 
 route();
-if (location.hash && panels.some((p) => '#' + p.id === location.hash)) {
+if (location.hash && (location.hash === '#all' || panels.some((p) => '#' + p.id === location.hash))) {
   window.addEventListener('load', () => scrollToContent(false));
 }
