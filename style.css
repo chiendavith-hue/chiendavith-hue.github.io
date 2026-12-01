@@ -16,9 +16,17 @@
 
 * { box-sizing: border-box; }
 
+#bg-canvas, #bg-glow {
+  position: fixed; z-index: -1; pointer-events: none;
+}
 #bg-canvas {
-  position: fixed; inset: 0; width: 100%; height: 100%;
-  z-index: -1; pointer-events: none;
+  inset: 0; width: 100%; height: 100%;
+  filter: blur(1.2px);
+}
+#bg-glow {
+  left: -80px; top: -80px;
+  width: calc(100% + 160px); height: calc(100% + 160px);
+  filter: blur(26px);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
@@ -181,7 +189,7 @@ section { padding: 60px 0 4px; }
 }
 
 @media print {
-  .site-header, .menu-toggle, #bg-canvas { display: none; }
+  .site-header, .menu-toggle, #bg-canvas, #bg-glow { display: none; }
   .hero { background: none; color: var(--text); padding: 20px 0; }
   .hero h1, .subtitle, .affiliation { color: var(--text); }
 }
